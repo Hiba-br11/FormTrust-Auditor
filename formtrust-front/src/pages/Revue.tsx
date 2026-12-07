@@ -1,0 +1,1 @@
+export default function Revue() { return <h2>File de revue</h2>; }

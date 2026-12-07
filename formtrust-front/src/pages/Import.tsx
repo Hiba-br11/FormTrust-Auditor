@@ -1,0 +1,1 @@
+export default function Import() { return <h2>Importer un fichier CSV</h2>; }

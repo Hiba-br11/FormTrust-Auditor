@@ -1,0 +1,1 @@
+export default function Top20() { return <h2>Top 20</h2>; }
