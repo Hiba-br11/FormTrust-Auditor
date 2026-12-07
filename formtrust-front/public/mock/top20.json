@@ -1,0 +1,262 @@
+[
+  {
+    "id": 1043,
+    "nom": "Sami Ben Ali",
+    "email": "s.benali@gmail.com",
+    "telephone": "+21698123456",
+    "score": 94,
+    "raisons": [
+      "92 % similaire à #1012",
+      "même téléphone",
+      "envoyé 2 fois en 1 min"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1088,
+    "nom": "asdfgh",
+    "email": "x7@mailinator.com",
+    "telephone": "000",
+    "score": 91,
+    "raisons": [
+      "email jetable",
+      "téléphone invalide",
+      "rempli en 2 s"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1102,
+    "nom": "Test Test",
+    "email": "test@test.com",
+    "telephone": "+21600000000",
+    "score": 89,
+    "raisons": [
+      "nom générique",
+      "domaine de test",
+      "texte répété"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1150,
+    "nom": "Amira Trabelsi",
+    "email": "amira.trabelsi@gmail.com",
+    "telephone": "+21622456789",
+    "score": 87,
+    "raisons": [
+      "95 % similaire à #1009",
+      "même adresse",
+      "même IP"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1167,
+    "nom": "bot_4821",
+    "email": "bot4821@yopmail.com",
+    "telephone": "+21611111111",
+    "score": 86,
+    "raisons": [
+      "email jetable",
+      "8 envois depuis la même IP",
+      "rempli en 1 s"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1173,
+    "nom": "Mohamed Gharbi",
+    "email": "m.gharbi@outlook.com",
+    "telephone": "+21655987654",
+    "score": 84,
+    "raisons": [
+      "doublon exact de #1120",
+      "même email",
+      "même téléphone"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1190,
+    "nom": "qwerty uiop",
+    "email": "qwerty@tempmail.com",
+    "telephone": "123456",
+    "score": 83,
+    "raisons": [
+      "texte aléatoire",
+      "email jetable",
+      "téléphone invalide"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1204,
+    "nom": "Yassine Mansour",
+    "email": "yassine.mansour@gmail.com",
+    "telephone": "+21697321654",
+    "score": 80,
+    "raisons": [
+      "90 % similaire à #1033",
+      "même téléphone",
+      "envoyé à 3 h du matin"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1215,
+    "nom": "Ines Jaziri",
+    "email": "ines.jaziri@yahoo.fr",
+    "telephone": "+21650112233",
+    "score": 78,
+    "raisons": [
+      "88 % similaire à #1077",
+      "même code postal et nom proche",
+      "même IP"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1222,
+    "nom": "aaaaaa",
+    "email": "aaaa@aaaa.com",
+    "telephone": "+21699999999",
+    "score": 77,
+    "raisons": [
+      "caractères répétés",
+      "domaine inexistant",
+      "rempli en 3 s"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1236,
+    "nom": "Karim Hammami",
+    "email": "k.hammami@gmail.com",
+    "telephone": "+21624789123",
+    "score": 75,
+    "raisons": [
+      "même email que #1101 (alias Gmail)",
+      "nom identique",
+      "adresse différente"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1241,
+    "nom": "Nour Bouzid",
+    "email": "nour.bouzid@gmail.com",
+    "telephone": "+21698765432",
+    "score": 73,
+    "raisons": [
+      "5 envois depuis la même IP",
+      "rempli en 4 s",
+      "message avec lien"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1259,
+    "nom": "Free Money",
+    "email": "promo@cheap-offers.biz",
+    "telephone": "+21612345678",
+    "score": 72,
+    "raisons": [
+      "message avec 3 liens",
+      "mots de spam",
+      "domaine suspect"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1263,
+    "nom": "Salma Ayari",
+    "email": "salma.ayari@gmail.com",
+    "telephone": "+21652147896",
+    "score": 70,
+    "raisons": [
+      "86 % similaire à #1150",
+      "même ville",
+      "même user-agent"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1278,
+    "nom": "Hedi Chaabane",
+    "email": "hedi.chaabane@hotmail.com",
+    "telephone": "+21620202020",
+    "score": 68,
+    "raisons": [
+      "téléphone avec chiffres répétés",
+      "envoyé à 4 h du matin",
+      "IP étrangère"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1284,
+    "nom": "Rania Mejri",
+    "email": "rania.mejri@gmail.com",
+    "telephone": "+21696341258",
+    "score": 66,
+    "raisons": [
+      "84 % similaire à #1045",
+      "même téléphone",
+      "email différent"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1291,
+    "nom": "zz",
+    "email": "zz@zz.zz",
+    "telephone": "+2161",
+    "score": 64,
+    "raisons": [
+      "nom trop court",
+      "téléphone trop court",
+      "domaine inexistant"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1305,
+    "nom": "Walid Sassi",
+    "email": "walid.sassi@gmail.com",
+    "telephone": "+21623654789",
+    "score": 62,
+    "raisons": [
+      "4 envois en 10 min",
+      "même IP que #1167",
+      "rempli en 5 s"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1312,
+    "nom": "Leila Ferchichi",
+    "email": "leila.f@gmail.com",
+    "telephone": "+21651478523",
+    "score": 60,
+    "raisons": [
+      "82 % similaire à #1098",
+      "même adresse",
+      "nom abrégé"
+    ],
+    "statut": "a_revoir"
+  },
+  {
+    "id": 1320,
+    "nom": "Anis Khelifi",
+    "email": "anis.khelifi@gmail.com",
+    "telephone": "+21699874563",
+    "score": 58,
+    "raisons": [
+      "code postal incohérent avec la ville",
+      "rempli en 6 s",
+      "IP partagée"
+    ],
+    "statut": "a_revoir"
+  }
+]

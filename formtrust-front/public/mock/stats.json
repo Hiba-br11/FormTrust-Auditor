@@ -1,0 +1,29 @@
+{
+  "total": 500,
+  "taux_doublons": 8.4,
+  "taux_suspects": 5.2,
+  "precision20_regles": 0.6,
+  "precision20_modele": 0.85,
+  "par_semaine": [
+    {
+      "semaine": "S1",
+      "doublons": 12,
+      "suspects": 7
+    },
+    {
+      "semaine": "S2",
+      "doublons": 9,
+      "suspects": 11
+    },
+    {
+      "semaine": "S3",
+      "doublons": 11,
+      "suspects": 6
+    },
+    {
+      "semaine": "S4",
+      "doublons": 10,
+      "suspects": 2
+    }
+  ]
+}
