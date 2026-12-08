@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, TextField, Button, Typography, Paper, Alert } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { connexion } from '../services/api';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -9,14 +10,19 @@ export default function Login() {
   const navigate = useNavigate();
 
   // lorsque user soumet form
-  const valider = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !mdp) {
-      setErreur('Veuillez saisir votre email et votre mot de passe.');
-      return;
-    }
-    navigate('/top20'); //sinon
-  };
+ const valider = async (e: React.FormEvent) => {
+  e.preventDefault();
+  if (!email || !mdp) {
+    setErreur('Veuillez saisir votre email et votre mot de passe.');
+    return;
+  }
+  try {
+    await connexion(email, mdp);
+    navigate('/top20');
+  } catch {
+    setErreur('Email ou mot de passe incorrect.');
+  }
+};
 
   return (
     <Box sx={{ display: 'grid', placeItems: 'center', minHeight: '100vh', p: 2, bgcolor: '#f5f7fa' }}>

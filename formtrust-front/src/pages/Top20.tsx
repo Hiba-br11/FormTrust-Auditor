@@ -50,7 +50,7 @@ export default function Top20() {
                 <TableCell sx={cacherMobile}>{s.telephone}</TableCell>
                 <TableCell><ScoreBadge score={s.score} /></TableCell>
                 <TableCell>
-                  <Stack direction="row" gap={0.5} flexWrap="wrap">
+                  <Stack direction="row" sx={{ gap: 1, flexWrap: 'wrap' }}>
                     {s.raisons.map(r => <Chip key={r} label={r} variant="outlined" size="small" />)}
                   </Stack>
                 </TableCell>

@@ -58,7 +58,7 @@ export default function Revue() {
 
       <Card>
         <CardContent>
-          <Stack direction="row" alignItems="center" gap={1}>
+          <Stack direction="row" sx={{ alignItems: 'center', gap: 1 }}>
             <Typography variant="h6">{s.nom}</Typography>
             <ScoreBadge score={s.score} />
           </Stack>
@@ -68,7 +68,7 @@ export default function Revue() {
         </CardContent>
       </Card>
 
-      <Stack direction="row" gap={1} flexWrap="wrap">
+      <Stack direction="row" sx={{ gap: 2, flexWrap: 'wrap' }}>
         <Button variant="contained" color="warning" onClick={() => decider('doublon')}>Doublon</Button>
         <Button variant="contained" color="error" onClick={() => decider('suspect')}>Suspect</Button>
         <Button variant="contained" color="success" onClick={() => decider('legitime')}>Légitime</Button>

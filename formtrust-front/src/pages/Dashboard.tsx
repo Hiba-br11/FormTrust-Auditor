@@ -57,9 +57,13 @@ export default function Dashboard() {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="systeme" />
                 <YAxis domain={[0, 1]} tickFormatter={pourcent} />
-                <Tooltip formatter={(v: number) => pourcent(v)} />
+                <Tooltip formatter={(v) => typeof v === 'number' ? `${v}%` : ''}/>
                 <Bar dataKey="precision" name="Precision@20" fill="#1976d2" radius={[6, 6, 0, 0]}>
-                  <LabelList dataKey="precision" position="top" formatter={(v: number) => pourcent(v)} />
+                  <LabelList
+                        dataKey="precision"
+                        position="top"
+                        formatter={(v) => typeof v === 'number' ? `${v}%` : ''}
+                    />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
