@@ -6,6 +6,7 @@ import {
 import { getTop20 } from '../services/api';
 import type { Saisie } from '../types';
 import ScoreBadge from '../components/ScoreBadge';
+const cacherMobile = { display: { xs: 'none', md: 'table-cell' } };
 
 export default function Top20() {
   const [data, setData] = useState<Saisie[]>([]);
@@ -34,8 +35,8 @@ export default function Top20() {
             <TableRow>
               <TableCell><b>#</b></TableCell>
               <TableCell><b>Nom</b></TableCell>
-              <TableCell><b>Email</b></TableCell>
-              <TableCell><b>Téléphone</b></TableCell>
+              <TableCell sx={cacherMobile}><b>Email</b></TableCell>
+              <TableCell sx={cacherMobile}><b>Téléphone</b></TableCell>
               <TableCell><b>Score</b></TableCell>
               <TableCell><b>Raisons</b></TableCell>
             </TableRow>
@@ -45,8 +46,8 @@ export default function Top20() {
               <TableRow key={s.id} hover>
                 <TableCell>{i + 1}</TableCell>
                 <TableCell>{s.nom}</TableCell>
-                <TableCell>{s.email}</TableCell>
-                <TableCell>{s.telephone}</TableCell>
+                <TableCell sx={cacherMobile}>{s.email}</TableCell>
+                <TableCell sx={cacherMobile}>{s.telephone}</TableCell>
                 <TableCell><ScoreBadge score={s.score} /></TableCell>
                 <TableCell>
                   <Stack direction="row" gap={0.5} flexWrap="wrap">

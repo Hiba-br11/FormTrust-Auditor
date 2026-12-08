@@ -8,7 +8,7 @@ export default function Layout() {
     <>
       <AppBar position="static">
         <Toolbar sx={{ flexWrap: 'wrap', gap: 1 }}>
-          <Typography variant="h6" sx={{ flexGrow: 1 }}>FormTrust Auditor</Typography>
+          <Typography variant="h6" sx={{ flexGrow: 1, width: { xs: '100%', sm: 'auto' } }}>FormTrust Auditor</Typography>
           <Button color="inherit" component={Link} to="/import">Import</Button>
           <Button color="inherit" component={Link} to="/top20">Top 20</Button>
           <Button color="inherit" component={Link} to="/revue">Revue</Button>
