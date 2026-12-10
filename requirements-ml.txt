@@ -1,0 +1,31 @@
+# ML Model Requirements (Omar's module)
+
+# Gradient boosting (LightGBM)
+lightgbm>=4.0.0
+
+# Gradient boosting alternative (XGBoost)
+xgboost>=2.0.0
+
+# Feature engineering tools
+scikit-learn>=1.3.0
+
+# Fuzzy string matching for duplicates
+rapidfuzz>=3.0.0
+
+# Text vectorization
+sentence-transformers>=2.2.0
+torch>=2.0.0
+
+# Model interpretability (SHAP)
+shap>=0.44.0
+
+# Statistical evaluations
+scipy>=1.11.0
+
+# Hyperparameter optimization
+optuna>=3.3.0
+bayesian-optimization>=1.4.0
+
+# Data visualization for ML
+matplotlib>=3.7.0
+seaborn>=0.12.0
