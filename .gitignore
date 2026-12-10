@@ -1,0 +1,54 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+*.env
+
+# IDE and AI coding assistant settings
+.vscode/
+.idea/
+.claude/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated datasets
+data/synthetic/*.csv
+data/synthetic/*.json
+data/test/*
+
+# Keep only the team example dataset
+!data/synthetic/sample_50.csv
+
+# Generated ML artifacts
+models/*
+!models/.gitkeep
+
+# Generated results
+results/outputs/*
+results/reports/*
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.bak
