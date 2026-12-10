@@ -27,7 +27,7 @@ class SyntheticDataGenerator:
         self.fake = Faker('fr_FR')  # French fake data
         Faker.seed(42)  # Reproducible results
         np.random.seed(42)
-        self.fake_domains = ['gmail.com', 'yahoo.fr', 'hotmail.fr', 'orange.fr', 'sfr.fr']
+        self.fake_domains = ['gmail.com', 'yahoo.fr', 'hotmail.fr', 'orange.fr', 'sfr.fr', 'enetcom.u-sfax.tn']
         self.output_dir = Path(output_dir)
 
     def _hash_email(self, email):
@@ -44,7 +44,7 @@ class SyntheticDataGenerator:
             'id': f"{dataset_id:004d}",
             'nom': f"{first_name} {last_name}",
             'email': f"{first_name.lower()}.{last_name.lower()}@{random.choice(self.fake_domains)}",
-            'telephone': f"+33 {random.choice(['6', '7'])} {random.randint(10000000, 99999999)}",
+            'telephone': f"+216 {random.choice(['9', '5'])} {random.randint(10000000, 99999999)}",
             'adresse': f"{self.fake.street_address()}, {self.fake.city()} ({self.fake.postcode()})",
             'date': (datetime.now() - timedelta(days=random.randint(0, 30))).strftime('%Y-%m-%d %H:%M:%S'),
             'ip': self.fake.ipv4(),
@@ -150,7 +150,9 @@ class SyntheticDataGenerator:
         # Step 4: Generate fake data
         print("4. Generating fake data entries...")
         for i in range(min(n_intact, n_fake_data)):
-            base = self._generate_legitimate_user(i+1)
+            # Give fake records unique IDs; reusing legitimate IDs would let
+            # the same submission appear in multiple target classes/splits.
+            base = self._generate_legitimate_user(2000 + i)
             fake = self._generate_fake_data_user(base)
             fake['label'] = 'fake_data'
             all_data.append(fake)
@@ -247,9 +249,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Generate synthetic data for FormTrust Auditor')
     parser.add_argument('--sample-only', action='store_true', help='Generate only 50-line sample')
     parser.add_argument('--complete', action='store_true', help='Generate complete dataset')
-    parser.add_argument('--n-intact', type=int, default=50, help='Number of intact users')
-    parser.add_argument('--n-duplicates', type=int, default=10, help='Number of near-duplicates')
-    parser.add_argument('--n-bots', type=int, default=5, help='Number of bot submissions')
+    parser.add_argument('--n-intact', type=int, default=400, help='Number of intact users')
+    parser.add_argument('--n-duplicates', type=int, default=80, help='Number of near-duplicates')
+    parser.add_argument('--n-bots', type=int, default=40, help='Number of bot submissions')
+    parser.add_argument('--n-fake-data', type=int, default=40, help='Number of fake-data submissions')
     parser.add_argument('--output-dir', type=str, default='data/synthetic', help='Output directory')
     args = parser.parse_args()
 
@@ -262,5 +265,6 @@ if __name__ == "__main__":
             n_intact=args.n_intact,
             n_duplicates_near=args.n_duplicates,
             n_bots=args.n_bots,
+            n_fake_data=args.n_fake_data,
             output_file=f"{args.output_dir}/synthetic_dataset.csv"
         )
