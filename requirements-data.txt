@@ -1,0 +1,23 @@
+# Data Generation Requirements (Omar's module)
+
+# Core data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Data generation
+faker>=20.0.0
+
+# CSV handling
+openpyxl>=3.1.0  # For Excel support
+
+# Data validation
+schema>=0.7.0
+
+# File I/O
+pyarrow>=14.0.0  # Fast CSV/Parquet handling
+
+# Progress bars
+tqdm>=4.65.0
+
+# Logging
+colorlog>=6.7.0
