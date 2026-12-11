@@ -32,6 +32,12 @@ class ModelService:
         model_path = self.model_dir / "formtrust_binary_model.txt"
         if lgb is not None and model_path.exists():
             try:
+                # LightGBM's ``tree_sizes`` are byte offsets.  Git's automatic
+                # CRLF conversion changes those offsets and makes the artifact
+                # unloadable, so reject converted text before native loading.
+                raw_model = model_path.read_bytes()
+                if b"\\r\\n" in raw_model or b"\\r" in raw_model:
+                    raise ValueError("LightGBM model must use LF line endings")
                 self.model = lgb.Booster(model_file=str(model_path))
                 self.version = "lightgbm-binary-v1"
             except Exception:

@@ -1,4 +1,5 @@
 ﻿from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
@@ -11,15 +12,24 @@ from app.api.deps import require_roles
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
-@router.post("/login", response_model=TokenResponse)
-def login(payload: LoginRequest, db: Session = Depends(get_db)):
-    user = db.execute(select(User).where(User.email == payload.email)).scalar_one_or_none()
-    if not user or not verify_password(payload.mot_de_passe, user.hashed_password):
+def _authenticate(email: str, password: str, db: Session) -> TokenResponse:
+    user = db.execute(select(User).where(User.email == email)).scalar_one_or_none()
+    if not user or not verify_password(password, user.hashed_password):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Identifiants incorrects")
     token = create_access_token({"sub": user.email, "role": user.role})
     db.add(AuditLog(actor_email=user.email, actor_role=user.role, action="login", entity_type="user", entity_id=str(user.id), details={}))
     db.commit()
     return TokenResponse(access_token=token, role=user.role, email=user.email)
+
+
+@router.post("/login", response_model=TokenResponse)
+def login(payload: LoginRequest, db: Session = Depends(get_db)):
+    return _authenticate(payload.email, payload.mot_de_passe, db)
+
+
+@router.post("/token", response_model=TokenResponse)
+def token(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    return _authenticate(form.username, form.password, db)
 
 
 @router.post("/users", response_model=UserOut)

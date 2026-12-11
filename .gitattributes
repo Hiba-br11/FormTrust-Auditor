@@ -1,0 +1,2 @@
+# LightGBM text models store byte-based tree_sizes; preserve Unix LF bytes.
+models/*.txt text eol=lf
