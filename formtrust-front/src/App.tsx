@@ -6,6 +6,12 @@ import Top20 from './pages/Top20';
 import Revue from './pages/Revue';
 import Dashboard from './pages/Dashboard';
 
+function RevueAutorisee() {
+  return localStorage.getItem('role') === 'Lecteur'
+    ? <Navigate to="/top20" replace />
+    : <Revue />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -14,7 +20,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/import" element={<Import />} />
           <Route path="/top20" element={<Top20 />} />
-          <Route path="/revue" element={<Revue />} />
+          <Route path="/revue" element={<RevueAutorisee />} />
           <Route path="/dashboard" element={<Dashboard />} />
         </Route>
         <Route path="*" element={<Navigate to="/login" />} />

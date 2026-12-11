@@ -24,8 +24,11 @@ export default function Revue() {
   const decider = async (statut: 'doublon' | 'suspect' | 'legitime') => {
     try {
       await envoyerRevue(liste[index].id, statut);
-      setCompteur({ ...compteur, [statut]: compteur[statut] + 1 });
-      setIndex(index + 1);
+      setCompteur(previous => ({
+        ...previous,
+        [statut]: previous[statut] + 1,
+      }));
+      setIndex(previous => previous + 1);
     } catch {
       setErreur("La décision n'a pas pu être enregistrée.");
     }

@@ -6,7 +6,7 @@ import {
 } from '@mui/material';
 import { importerCsv } from '../services/api';
 
-const COLONNES_OBLIGATOIRES = ['id', 'nom', 'email', 'telephone'];
+const COLONNES_OBLIGATOIRES = ['nom', 'email', 'telephone'];
 
 export default function Import() {
   const [fichier, setFichier] = useState<File | null>(null);

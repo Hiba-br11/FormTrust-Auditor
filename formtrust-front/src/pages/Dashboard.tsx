@@ -17,6 +17,7 @@ function Kpi({ titre, valeur }: { titre: string; valeur: string }) {
 }
 
 const pourcent = (x: number) => `${Math.round(x * 100)} %`;
+const tauxPourcent = (x: number) => `${x <= 1 ? Math.round(x * 100) : x} %`;
 
 export default function Dashboard() {
   const [st, setSt] = useState<Stats | null>(null);
@@ -32,10 +33,12 @@ export default function Dashboard() {
   if (!st) return <CircularProgress />;
 
   const comparaison = [
-    { systeme: 'Règles', precision: st.precision20_regles },
-    { systeme: 'Modèle IA', precision: st.precision20_modele },
+    ...(st.precision20_regles === undefined ? [] : [{ systeme: 'Règles', precision: st.precision20_regles }]),
+    ...(st.precision20_modele === undefined ? [] : [{ systeme: 'Modèle IA', precision: st.precision20_modele }]),
   ];
-  const gain = Math.round((st.precision20_modele - st.precision20_regles) * 100);
+  const gain = st.precision20_regles !== undefined && st.precision20_modele !== undefined
+    ? Math.round((st.precision20_modele - st.precision20_regles) * 100)
+    : null;
 
   return (
     <Stack spacing={2}>
@@ -43,30 +46,35 @@ export default function Dashboard() {
 
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 4 }}><Kpi titre="Saisies analysées" valeur={String(st.total)} /></Grid>
-        <Grid size={{ xs: 12, md: 4 }}><Kpi titre="Taux de doublons" valeur={`${st.taux_doublons} %`} /></Grid>
-        <Grid size={{ xs: 12, md: 4 }}><Kpi titre="Taux de suspects" valeur={`${st.taux_suspects} %`} /></Grid>
+        <Grid size={{ xs: 12, md: 4 }}><Kpi titre="Taux de doublons" valeur={tauxPourcent(st.taux_doublons)} /></Grid>
+        <Grid size={{ xs: 12, md: 4 }}><Kpi titre="Taux de suspects" valeur={tauxPourcent(st.taux_suspects)} /></Grid>
 
         <Grid size={{ xs: 12, md: 6 }}>
           <Paper sx={{ p: 2, height: 340 }}>
             <Typography sx={{ fontWeight: 600 }}>Precision@20 : règles vs modèle IA</Typography>
             <Typography color="text.secondary" variant="body2">
-              Le modèle trouve {gain} points de plus que les règles parmi les 20 premières alertes
+              {gain === null
+                ? 'Les métriques Precision@20 ne sont pas disponibles.'
+                : `Le modèle trouve ${gain} points de plus que les règles parmi les 20 premières alertes`}
             </Typography>
-            <ResponsiveContainer width="100%" height="80%">
-              <BarChart data={comparaison} margin={{ top: 24 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="systeme" />
-                <YAxis domain={[0, 1]} tickFormatter={pourcent} />
-                <Tooltip formatter={(v) => typeof v === 'number' ? `${v}%` : ''}/>
-                <Bar dataKey="precision" name="Precision@20" fill="#1976d2" radius={[6, 6, 0, 0]}>
-                  <LabelList
-                        dataKey="precision"
-                        position="top"
-                        formatter={(v) => typeof v === 'number' ? `${v}%` : ''}
-                    />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+            {comparaison.length > 0 ? (
+              <ResponsiveContainer width="100%" height="80%">
+                <BarChart data={comparaison} margin={{ top: 24 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="systeme" />
+                  <YAxis domain={[0, 1]} tickFormatter={pourcent} />
+                  <Tooltip formatter={(v) => typeof v === 'number' ? `${Math.round(v * 100)}%` : ''}/>
+                  <Bar dataKey="precision" name="Precision@20" fill="#1976d2" radius={[6, 6, 0, 0]}>
+                    <LabelList dataKey="precision" position="top"
+                      formatter={(v) => typeof v === 'number' ? `${Math.round(v * 100)}%` : ''} />
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <Typography sx={{ mt: 4 }} color="text.secondary">
+                Aucune métrique Precision@20 disponible.
+              </Typography>
+            )}
           </Paper>
         </Grid>
 
