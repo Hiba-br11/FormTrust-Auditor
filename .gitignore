@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.venv312/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.env
+
+# IDE and AI coding assistant settings
+.vscode/
+.idea/
+.claude/
+
+# Test and type-check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Frontend dependencies
+node_modules/
+
+# Generated datasets
+data/synthetic/*.csv
+data/synthetic/*.json
+data/test/*
+
+# Keep the shared team sample dataset
+!data/synthetic/sample_50.csv
+!data/sample_50.csv
+
+# Generated ML artifacts
+models/*
+!models/.gitkeep
+!models/feature_list.json
+!models/formtrust_binary_model.txt
+!models/formtrust_reason_model.txt
+
+# Generated results
+results/outputs/*
+results/reports/*
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.bak
