@@ -13,7 +13,8 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.normalization import canonicalize_email, normalize_phone_e164, normalize_text, salted_hash
 from app.models.entities import Submission, AuditLog
-from app.services.rules import RULE_VERSION, parse_row_timestamp, score_submission
+from app.services.rules import RULE_VERSION, parse_row_timestamp
+from app.services.scoring_service import score_row
 
 REQUIRED_COLUMNS = {"id", "nom", "email", "telephone", "adresse", "date", "ip", "user_agent", "duree_saisie_s", "message"}
 # allow common aliases
@@ -102,6 +103,14 @@ def import_submissions(db: Session, file: UploadFile, content: bytes, actor_emai
         e for (e,) in db.execute(select(Submission.email_canon).where(Submission.email_canon.is_not(None))).all()
     )
     ctx = {"seen_emails": {e: 1 for e in existing_emails}, "ip_windows": {}, "ip_counts": {}}
+    feature_context = {"total_rows": len(rows), "email_counts": {}, "postcode_counts": {}, "email_domain_counts": {}}
+    for candidate in rows:
+        email = canonicalize_email(candidate.get("email")) or ""
+        postcode = str(candidate.get("adresse") or "")
+        domain = email.rsplit("@", 1)[-1] if "@" in email else ""
+        feature_context["email_counts"][email] = feature_context["email_counts"].get(email, 0) + 1 if email else 0
+        feature_context["email_domain_counts"][domain] = feature_context["email_domain_counts"].get(domain, 0) + 1 if domain else 0
+        feature_context["postcode_counts"][postcode] = feature_context["postcode_counts"].get(postcode, 0) + 1 if postcode else 0
 
     # sort by date then id for deterministic IP windowing
     def sort_key(r):
@@ -128,7 +137,8 @@ def import_submissions(db: Session, file: UploadFile, content: bytes, actor_emai
             existing = db.get(Submission, sub_id)
             ts = parse_row_timestamp(row.get("date"))
             row["_ts"] = ts
-            score, reasons, norm = score_submission(row, ctx)
+            scored = score_row(row, ctx, feature_context)
+            score, reasons, norm = scored["score"], scored["reasons"], scored["normalized"]
 
             email_raw = _clean_str(row.get("email"))
             phone_raw = _clean_str(row.get("telephone"))
@@ -153,9 +163,13 @@ def import_submissions(db: Session, file: UploadFile, content: bytes, actor_emai
                 email_canon=email_canon,
                 phone_e164=phone_e164,
                 score=score,
+                rule_score=scored["rule_score"],
+                model_score=scored["model_score"],
+                score_source=scored["score_source"],
                 raisons=reasons,
                 statut=existing.statut if existing else "a_revoir",
                 rule_version=RULE_VERSION,
+                model_version=scored["model_version"],
             )
 
             if existing:

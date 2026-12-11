@@ -1,0 +1,19 @@
+[
+  "email_domain_count",
+  "postcode_match_ratio",
+  "duplicate_count_email",
+  "duplicate_count_total",
+  "email_valid_format",
+  "email_junk",
+  "phone_valid_format",
+  "postcode_valid",
+  "entropy_nom",
+  "entropy_email",
+  "entropy_message",
+  "repeated_chars_nom",
+  "repeated_chars_email",
+  "repeated_chars_message",
+  "fill_time_fast",
+  "fill_time_very_fast",
+  "first_name_length"
+]

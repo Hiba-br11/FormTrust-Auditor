@@ -10,6 +10,7 @@ RUN pip install --no-cache-dir -r /app/requirements.txt
 
 COPY backend /app/backend
 COPY data /app/data
+COPY models /app/models
 COPY evaluation /app/evaluation
 
 WORKDIR /app/backend

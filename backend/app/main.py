@@ -9,6 +9,7 @@ from app.db.session import Base, engine, SessionLocal
 from app.models.entities import User
 from app.api.routes.auth import router as auth_router
 from app.api.routes.submissions import router as submissions_router
+from app.services.model_service import model_service
 
 app = FastAPI(
     title=settings.app_name,
@@ -57,7 +58,7 @@ def health():
         db_ok = True
     except Exception:
         db_ok = False
-    return {"status": "ok" if db_ok else "degraded", "db": db_ok}
+    return {"status": "ok" if db_ok and model_service.available else "degraded", "db": db_ok, "model": model_service.available, "model_version": model_service.version}
 
 
 # Backward-compatible alias for front mock contract

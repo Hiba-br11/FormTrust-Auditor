@@ -40,6 +40,9 @@ class Submission(Base):
     phone_e164: Mapped[str | None] = mapped_column(String(32), index=True)
 
     score: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    rule_score: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    model_score: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    score_source: Mapped[str] = mapped_column(String(20), nullable=False, default="rules")
     raisons: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     statut: Mapped[str] = mapped_column(String(20), nullable=False, default="a_revoir")  # a_revoir|doublon|suspect|legitime
 
